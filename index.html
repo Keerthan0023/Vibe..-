@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Discover Andhra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Archivo+Black&family=Noto+Sans+Telugu:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@^6.23.1/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="nav">
+    <a href="#explore" class="brand" aria-label="Home">
+      <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+        <path d="M20 2 L24 14 L37 14 L26 22 L30 35 L20 27 L10 35 L14 22 L3 14 L16 14 Z"
+              fill="#F5CF4A" stroke="#171512" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
+    </a>
+
+    <nav class="nav-links" id="mainNav">
+      <a href="#explore" data-i18n="nav_explore">Explore</a>
+      <a href="#districts" data-i18n="nav_districts">Districts</a>
+      <a href="#plan" data-i18n="nav_plan">Plan Your Trip</a>
+      <a href="#about" data-i18n="nav_about">About</a>
+    </nav>
+
+    <div class="nav-right">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="te">తెలుగు</button>
+        <button type="button" data-lang="en" class="active">English</button>
+      </div>
+      <button type="button" class="menu-btn" id="menuBtn"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="explore">
+      <div class="hero-text">
+        <h1 class="hero-title" data-i18n="hero_title">DISCOVER ANDHRA</h1>
+        <p class="hero-sub" data-i18n="hero_sub">A little wild. A little wonderful. All yours to explore.</p>
+
+        <div class="voice-card">
+          <div class="voice-top">
+            <svg class="mic" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="9" y="2" width="6" height="12" rx="3" fill="#171512"/>
+              <path d="M5 11a7 7 0 0 0 14 0M12 18v4" fill="none" stroke="#171512"
+                    stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <div class="waveform" id="waveform" aria-hidden="true"></div>
+          </div>
+          <button type="button" class="btn" id="talkBtn" data-i18n="talk_cta">Talk to your AI Travel Guide</button>
+          <p class="voice-status" id="voiceStatus" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="hero-map" id="districts">
+        <div class="map-row">
+          <div class="map-frame" id="districtMap">
+            <div class="map-tip" id="mapTip" role="status"></div>
+          </div>
+
+          <aside class="monument-popup" id="monumentPopup" aria-live="polite">
+            <button type="button" class="popup-close" id="popupClose" aria-label="Close">×</button>
+            <img id="monumentImg" alt="" hidden>
+            <h2 id="monumentName"></h2>
+            <p id="monumentPlace" class="muted"></p>
+          </aside>
+        </div>
+
+        <div class="info-panel" id="districtInfo" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="cards" id="trips" aria-label="Trip types">
+      <a class="card card--teal" href="#districts">
+        <svg viewBox="0 0 200 110" aria-hidden="true">
+          <path d="M10 70 Q30 50 50 70 T90 70 T130 70 T170 70" fill="none" stroke="#171512" stroke-width="5"/>
+          <path d="M10 92 Q30 72 50 92 T90 92 T130 92 T170 92" fill="none" stroke="#171512" stroke-width="5"/>
+          <circle cx="160" cy="28" r="16" fill="#F5CF4A" stroke="#171512" stroke-width="4"/>
+        </svg>
+        <h3 data-i18n="card_coast">COASTAL ESCAPES</h3>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <a class="card card--pink" href="#districts">
+        <svg viewBox="0 0 200 110" aria-hidden="true">
+          <path d="M40 100 V50 A20 20 0 0 1 80 50 V100 M90 100 V50 A20 20 0 0 1 130 50 V100 M20 100 H150"
+                fill="none" stroke="#171512" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M160 20 l6 14 15 2-11 10 3 15-13-8-13 8 3-15-11-10 15-2z" fill="#FFF8E9" stroke="#171512" stroke-width="3"/>
+        </svg>
+        <h3 data-i18n="card_heritage">HERITAGE TRAILS</h3>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <a class="card card--orange" href="#districts">
+        <svg viewBox="0 0 200 110" aria-hidden="true">
+          <path d="M10 100 L60 30 L100 100 Z M70 100 L125 15 L180 100 Z" fill="#62C8B8" stroke="#171512" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M115 40 l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#F5CF4A" stroke="#171512" stroke-width="2.5"/>
+        </svg>
+        <h3 data-i18n="card_hills">HILL ADVENTURES</h3>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    </section>
+
+    <!-- Interactive MapLibre + OpenFreeMap + OpenStreetMap Explorer -->
+    <section class="explore-map-section" id="plan" aria-label="Interactive Andhra Pradesh Map">
+      <div class="explore-map-header">
+        <div>
+          <h2>EXPLORE ANDHRA ON THE LIVE MAP</h2>
+          <p class="muted">
+            Click anywhere on the map to identify the district, view coordinates, and discover nearby OpenStreetMap tourist attractions.
+          </p>
+        </div>
+
+        <div class="explore-map-controls">
+          <label class="control-label">
+            Map Style
+            <select id="mapStyleSelect" aria-label="Map style">
+              <option value="https://tiles.openfreemap.org/styles/liberty" selected>Liberty</option>
+              <option value="https://tiles.openfreemap.org/styles/bright">Bright</option>
+              <option value="https://tiles.openfreemap.org/styles/positron">Positron</option>
+            </select>
+          </label>
+          <button type="button" class="btn btn--small" id="resetApMapBtn">Reset AP View</button>
+        </div>
+      </div>
+
+      <div class="explore-map-grid">
+        <div class="live-map-wrap">
+          <div id="apLiveMap" class="live-map" role="region" aria-label="Interactive map of Andhra Pradesh"></div>
+          <p class="osm-attribution">
+            Map tiles: <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> ·
+            Geographical data: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> ·
+            Geocoding: Nominatim · POIs: Overpass API
+          </p>
+        </div>
+
+        <aside class="explore-sidebar" aria-live="polite">
+          <div class="sidebar-card" id="selectedLocationBox">
+            <h3>Selected Location</h3>
+            <p class="muted">Click anywhere on the map to inspect coordinates and district boundaries.</p>
+          </div>
+
+          <div class="sidebar-card gemini-config-card">
+            <h3>Gemini Travel Insights</h3>
+            <p class="gemini-help">
+              Optional: Paste a Gemini API key (stored only in your browser session) to generate "Why Visit?" insights.
+            </p>
+            <div class="gemini-key-row">
+              <input type="password" id="geminiKeyInput" placeholder="Gemini API key (optional)" aria-label="Gemini API key">
+              <button type="button" class="btn btn--small" id="saveGeminiKeyBtn">Save</button>
+            </div>
+            <p class="gemini-key-status" id="geminiKeyStatus"></p>
+          </div>
+
+          <div class="sidebar-card nearby-card">
+            <div class="nearby-header">
+              <h3>Nearby Attractions</h3>
+              <span class="badge" id="nearbyCount">0</span>
+            </div>
+            <p id="nearbyStatus" class="muted">Loading verified OpenStreetMap attractions in Andhra Pradesh…</p>
+            <ul id="nearbyList" class="nearby-list"></ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Destination Detail Modal -->
+  <div class="dest-modal" id="destModal" hidden role="dialog" aria-modal="true" aria-labelledby="destModalTitle">
+    <div class="dest-modal-backdrop" id="destModalBackdrop"></div>
+    <div class="dest-modal-card">
+      <button type="button" class="popup-close" id="destModalClose" aria-label="Close">×</button>
+      <div id="destModalBody"></div>
+    </div>
+  </div>
+
+  <script src="js/district-data.js"></script>
+  <script src="js/district-geometry.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/district-map.js"></script>
+  <script type="module" src="js/explore-map.js"></script>
+</body>
+</html>
